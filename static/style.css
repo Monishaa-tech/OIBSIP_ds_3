@@ -1,0 +1,44 @@
+body {
+    background: radial-gradient(circle, #000000, #0a0a0a);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    text-align: center;
+}
+
+textarea {
+    width: 70%;
+    height: 120px;
+    background: black;
+    color: white;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+button {
+    padding: 12px 20px;
+    background: linear-gradient(45deg, green, lime);
+    border-radius: 15px;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.card {
+    margin: 15px;
+    padding: 15px;
+    border-radius: 15px;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.green { background: rgba(0,255,0,0.2); }
+.red { background: rgba(255,0,0,0.2); }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

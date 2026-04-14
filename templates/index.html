@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Email Spam Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📧 Email Spam Detection</h1>
+
+<form action="/predict" method="post">
+    <textarea name="message" placeholder="Enter email..." required></textarea>
+    <br>
+    <button type="submit">Add Mail</button>
+</form>
+
+<a href="/clear">
+    <button style="background:red;">Clear All</button>
+</a>
+
+<hr>
+
+<!-- SUMMARY -->
+<div class="summary">
+
+    <div class="summary-card" onclick="toggleInbox()">
+        📥 Inbox ({{ ham_list|length }})
+    </div>
+
+    <div class="summary-card" onclick="toggleSpam()">
+        📢 Spam ({{ spam_list|length }})
+    </div>
+
+</div>
+
+<!-- INBOX -->
+<div id="inboxSection" class="hidden">
+    <h2>Inbox</h2>
+    {% for mail in ham_list %}
+        <div class="card green">
+            {{ mail.text }} <br>
+            <small>{{ mail.category }}</small>
+        </div>
+    {% endfor %}
+</div>
+
+<!-- SPAM -->
+<div id="spamSection" class="hidden">
+    <h2>Spam</h2>
+    {% for mail in spam_list %}
+        <div class="card red">
+            {{ mail.text }} <br>
+            <small>{{ mail.category }}</small>
+        </div>
+    {% endfor %}
+</div>
+
+</div>
+
+<script>
+function toggleInbox(){
+    let el = document.getElementById("inboxSection");
+    el.style.display = el.style.display === "block" ? "none" : "block";
+}
+function toggleSpam(){
+    let el = document.getElementById("spamSection");
+    el.style.display = el.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
