@@ -1,23 +1,26 @@
-# 🚗 Car Price Prediction System
+# 📧 Email Spam Detection System
 
 ## 📌 Overview
 
-This project predicts the price of a used car based on:
+This project detects whether an email is:
 
-* Model Year
-* Kilometers Driven
-* Fuel Type
+* Spam ❌
+* Safe (Inbox) ✅
 
-It also includes a comparison feature for two cars.
+It uses a combination of:
+
+* Machine Learning
+* Rule-based keyword filtering
 
 ---
 
 ## 🚀 Features
 
-* Single car price prediction
-* Compare two cars
-* Explanation of prediction
-* Premium red-black UI
+* Detect spam emails instantly
+* Separate Inbox and Spam
+* Count-based display
+* Expand to view messages
+* Clean UI with animation
 
 ---
 
@@ -33,12 +36,10 @@ It also includes a comparison feature for two cars.
 ## 📂 Project Structure
 
 ```
-OIBSIP_ds_2/
-│── data/
+OIBSIP_ds_3/
 │── model/
 │── static/
 │── templates/
-│── utils/
 │── app.py
 │── train_model.py
 │── requirements.txt
@@ -52,7 +53,7 @@ OIBSIP_ds_2/
 1. Navigate:
 
 ```
-cd OIBSIP_ds_2
+cd OIBSIP_ds_3
 ```
 
 2. Install dependencies:
@@ -81,27 +82,31 @@ http://127.0.0.1:5000
 
 ---
 
-## 🎯 Input Fields
+## 📊 How It Works
 
-* Model Year
-* KM Driven
-* Fuel Type
+1. User enters email text
+2. System checks keywords (win, lottery, free, etc.)
+3. Then ML model validates
+4. Email is classified as:
+
+   * Spam
+   * Inbox
 
 ---
 
-## 📊 Output
+## 🎯 Output
 
-* Estimated car price
-* Comparison result
-* Best value suggestion
+* Inbox count
+* Spam count
+* Expand to view messages
 
 ---
 
 ## 💡 Future Improvements
 
-* Add car brand/model input
-* Use real dataset
-* Add graph visualization
+* Use real email dataset (SMS Spam Dataset)
+* Add accuracy metrics
+* Deploy as web app
 
 ---
 
